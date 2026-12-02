@@ -1,6 +1,9 @@
 const asset = (path) => path.startsWith("video/") ? `images/${path}` : path;
 const localAsset = (path) => path;
 
+const srcWinners = "https://src.acm.org/winners/2026";
+const hawkeyeHonor = "First Place (Graduate Category), ACM MobiCom 2025 Student Research Competition";
+
 const news = [
   {
     date: "2026.10",
@@ -76,7 +79,7 @@ const news = [
   },
   {
     date: "2025.11",
-    text: '<span class="news-new"><strong>New!</strong></span> <strong>Wenhua Ding</strong> won <strong>2nd Place</strong> in the Student Research Competition at <a href="https://www.sigmobile.org/mobicom/2025/awards.html" target="_blank" rel="noreferrer"><strong>ACM MobiCom 2025</strong></a> for the demo <em>HawkEye: Practical In-Flight Obstacle Avoidance with Event Camera and LiDAR Fusion</em>!'
+    text: `<span class="news-new"><strong>New!</strong></span> <strong>Wenhua Ding</strong> earned first place in the graduate category of the <a href="${srcWinners}" target="_blank" rel="noreferrer">ACM MobiCom 2025 Student Research Competition</a> for <em>HawkEye</em>.`
   },
   {
     date: "2025.10",
@@ -184,7 +187,7 @@ const projectGroups = [
       {
         title: "Drone Dynamics From Propeller Motion",
         venue: "ACM SenSys 2026",
-        text: "A contactless sensing demo that infers drone dynamics from high-frequency propeller motion. It enables passive monitoring without adding onboard sensors.",
+        text: "A ground-based event camera measures how fast a drone’s propellers spin. In flight tests, the system estimated rotational speed with <strong>0.23% error at 3 ms sensing latency</strong>.",
         link: "https://arxiv.org/abs/2511.13100",
         mediaType: "video",
         media: asset("video/基于高频视觉的无人机.mp4"),
@@ -193,18 +196,18 @@ const projectGroups = [
       },
       {
         title: "Long-range Drone Discovery",
-        venue: "ACM SenSys 2026 Demo",
-        text: "A long-range sensing demo that spots small drones before they are visually clear. It uses event-camera motion signals from propellers to detect targets that ordinary image cues can miss.",
+        venue: "Project Video",
+        text: "EventRadar uses the periodic motion of spinning propellers to detect <strong>small drones up to 1.5 km away</strong> with a portable event camera.",
         link: "https://zhouzt21.github.io/EventRadar-web/",
-        linkLabel: "Demo",
+        linkLabel: "ACM SenSys 2026 Demo",
         mediaType: "video",
-        media: asset("video/EventRadar-demo.mp4"),
-        poster: localAsset("images/EventRadar-poster.webp")
+        media: asset("video/EventRadar_demo_video_11_11_muted.mp4"),
+        poster: localAsset("images/eventradar-field-demo-poster.webp")
       },
       {
         title: "Thin Obstacle Detection",
         venue: "ACM MobiCom 2025 Poster",
-        text: "An event-driven detection demo for thin wires and submillimeter obstacles. It improves safety in low-altitude flight where small obstacles are easily missed by conventional cameras.",
+        text: "SkyShield picks out <strong>submillimeter kite strings</strong> from the event patterns left by a moving line. The detector ran in 21.2 ms in the reported tests.",
         link: "https://doi.org/10.1145/3680207.3765671",
         mediaType: "video",
         media: asset("video/thin-obstacle-detection-en.mp4"),
@@ -213,17 +216,18 @@ const projectGroups = [
       {
         title: "In-flight Obstacle Avoidance",
         venue: "ACM MobiCom 2025 Demo",
-        text: "A practical avoidance demo for indoor drone flight in cluttered spaces. It combines fast sensing and depth cues to support rapid, stable reactions.",
+        text: "HawkEye combines event-camera motion cues with LiDAR depth so a drone can <strong>steer around an incoming object in flight</strong>. In the indoor test, it changes course to avoid a shuttlecock.",
         link: "https://dl.acm.org/doi/10.1145/3680207.3765594",
         mediaType: "video",
         media: asset("video/室内机载高灵敏避障.mp4"),
+        honor: hawkeyeHonor,
         preloadAhead: true,
         poster: localAsset("images/project-video-cover-11.webp")
       },
       {
         title: "High-speed Outdoor Avoidance",
         venue: "ACM MobiCom 2025 Demo",
-        text: "A high-speed outdoor avoidance demo for drones facing dynamic obstacles. It highlights low-latency perception and control under fast motion.",
+        text: "In outdoor flight, the drone reacts to <strong>a moving obstacle against a cluttered background</strong>. HawkEye’s outdoor tests tracked balls thrown at different speeds and angles.",
         link: "https://dl.acm.org/doi/10.1145/3680207.3765594",
         mediaType: "video",
         media: asset("video/室外高速无人机.mp4"),
@@ -232,7 +236,7 @@ const projectGroups = [
       {
         title: "Event-camera Deraining",
         venue: "ICCV 2025",
-        text: "A robust perception demo that removes rain interference from event streams. It keeps high-frequency visual input cleaner for navigation and obstacle avoidance in adverse weather.",
+        text: "PRE-Mamba separates rain from scene motion directly in the event stream. In the paper’s benchmark it ran <strong>204.5× faster than EDnCNN</strong> and processed one million events in about 0.4 s.",
         link: "https://arxiv.org/abs/2505.05307",
         mediaType: "video",
         media: asset("video/去雨演示.mov"),
@@ -242,7 +246,7 @@ const projectGroups = [
       {
         title: "Precision Drone Landing",
         venue: "ACM SenSys 2025",
-        text: "A landing demo using complementary high-frequency sensing. It improves localization robustness for safety-critical final approach and touchdown.",
+        text: "A ground station combines mmWave radar and an event camera to track a descending drone. The SenSys system reported <strong>3.58 ms average end-to-end localization latency</strong>.",
         link: "https://dl.acm.org/doi/10.1145/3715014.3722048",
         mediaType: "video",
         media: asset("video/mmeloc.mp4"),
@@ -257,7 +261,7 @@ const projectGroups = [
       {
         title: "Controllable Aerial World Modeling",
         venue: "ACM MM 2025",
-        text: "A generative demo that predicts future aerial views under controllable motion. It helps agents reason about possible actions before execution.",
+        text: "AirScape generates aerial video from <strong>instructions about how the drone should move</strong>. A command can combine sideways flight and rotation to keep a landmark in view.",
         link: "https://doi.org/10.1145/3746027.3758180",
         mediaType: "video",
         media: asset("video/AirScape.mp4"),
@@ -267,7 +271,7 @@ const projectGroups = [
       {
         title: "Embodied Spatial Reasoning",
         venue: "ACM MM 2025",
-        text: "A reasoning demo connecting visual perception, language planning, and reinforcement learning. It strengthens spatial decision-making in 3D environments.",
+        text: "One model describes the scene and a second reasons across frames. In the collaboration ablation, this raised average accuracy <strong>from 34.8% to 51.1%</strong>.",
         link: "https://doi.org/10.1145/3746027.3755703",
         mediaType: "video",
         media: asset("video/Embodied-R.mp4"),
@@ -276,7 +280,7 @@ const projectGroups = [
       {
         title: "Question-guided Drone Perception",
         venue: "Project Demo 2026",
-        text: "A drone demo that answers questions by choosing where to look. It connects visual reasoning with flight control so the agent can gather the missing evidence itself.",
+        text: "Given a question, ActiveFly <strong>chooses where to fly for a better look</strong> and uses the new view to answer. The demo connects observation planning to flight control.",
         link: "https://lvmolvmo.github.io/ActiveFly/",
         linkLabel: "Demo",
         mediaType: "video",
@@ -286,9 +290,8 @@ const projectGroups = [
       },
       {
         title: "Indoor Target Navigation",
-        venue: "ACL 2025",
-        text: "A vision-language navigation demo for indoor target search. It uses semantic planning and memory to reduce repeated exploration.",
-        link: "https://arxiv.org/abs/2505.05622",
+        venue: "Project Demo",
+        text: "Given the instruction <strong>“search for the podium,”</strong> the drone explores an indoor space to find the target.",
         mediaType: "video",
         media: asset("video/室内无人机导航.mp4"),
         preloadAhead: true,
@@ -296,8 +299,8 @@ const projectGroups = [
       },
       {
         title: "Large-scale Outdoor Search",
-        venue: "Demo",
-        text: "A drone search demo for large-scale outdoor environments. It shows how aerial agents can explore complex scenes and localize targets beyond small indoor spaces.",
+        venue: "Project Demo",
+        text: "The drone searches for a target <strong>across a campus-scale outdoor area</strong> that includes a sports field, roads and a lake.",
         link: "",
         mediaType: "video",
         media: asset("video/室外大尺度复杂环境无人机目标搜索demo_draft（1.8第一版）.mp4"),
@@ -312,7 +315,7 @@ const projectGroups = [
       {
         title: "Collaborative Semantic Mapping",
         venue: "IEEE RA-L 2025",
-        text: "A multi-robot mapping demo for open-vocabulary scene understanding. It shares compact semantic structure to reduce communication cost.",
+        text: "Robots exchange <strong>compact 3D graphs of objects and their spatial relationships</strong> to build a shared map. MR-COGraphs reduced map data volume by over 80% against the evaluated baselines.",
         link: "https://ieeexplore.ieee.org/abstract/document/10966246",
         mediaType: "video",
         media: asset("video/MR-COGraphs_video.mp4"),
@@ -321,27 +324,45 @@ const projectGroups = [
       {
         title: "Multi-drone Strategic Play",
         venue: "NeurIPS 2025",
-        text: "A multi-drone control demo built around a volleyball-style task. It evaluates agile motion and strategic coordination in the same physical setting.",
+        text: "VolleyBots uses volleyball to study <strong>how drones coordinate their moves and return the ball</strong>. The testbed combines agile flight control with team strategy.",
         link: "https://arxiv.org/abs/2502.01932",
         mediaType: "video",
         media: asset("video/颠球.mp4"),
-        poster: localAsset("images/project-video-cover-14.webp")
+        poster: localAsset("images/volleybots-poster.webp")
       },
       {
         title: "Autonomous UAV Exploration",
-        venue: "Demo",
-        text: "An autonomous exploration demo built around skeleton-graph planning. It improves computation efficiency while preserving structured navigation decisions.",
-        link: "",
+        venue: "Project Demo",
+        text: "SCOPE builds a skeleton graph as the drone explores. Replanning the global route only when needed cut <strong>average computation cost by 86.9% in simulation</strong>.",
+        link: "https://arxiv.org/abs/2602.22707",
+        linkLabel: "Preprint",
         mediaType: "video",
         media: asset("video/SCOPE.mp4"),
         preloadAhead: true,
         poster: localAsset("images/project-video-cover-07.webp")
+      },
+      {
+        title: "Multi-UAV Coordination",
+        venue: "Project Demo",
+        text: "Several drones fly between stacks of blocks in an indoor arena. Three camera views show their flight from different angles, while <strong>a 3D point-cloud map takes shape</strong> alongside the footage.",
+        mediaType: "video",
+        media: asset("video/mult-drone-coordinate.mp4"),
+        poster: localAsset("images/multi-uav-coordination-poster.webp")
       }
     ]
   }
 ];
 
 const publications = [
+  {
+    title: "When RGB goes blind: Robust Depth Estimation via Event-LiDAR Fusion",
+    venue: "ACM SenSys 2027",
+    type: "Conference",
+    year: "2027",
+    note: "Accepted",
+    image: asset("images/when-rgb-goes-blind-figure-3.webp"),
+    authors: "Wenhua Ding, Chi Liu, Shihan Peng, Haoyang Wang, Shilong Ji, Zhengli Zhang, Yude Li, Jingao Xu, Yunhao Liu, Xinlei Chen"
+  },
   {
     title: "WorldVLN: Autoregressive World Action Model for Aerial Vision-Language Navigation",
     venue: "NeurIPS 2026",
@@ -457,7 +478,8 @@ const publications = [
     venue: "ACM KDD 2026",
     type: "Conference",
     year: "2026",
-    note: "",
+    note: "Datasets and Benchmarks Track · Best Paper Runner-Up",
+    hostVenue: true,
     image: asset("images/FireSentry-optimized.webp"),
     link: "https://arxiv.org/abs/2512.03369",
     authors: "Nan Zhou, Huandong Wang, Jiahao Li, Han Li, Yali Song, Qiuhua Wang, Yong Li, Xinlei Chen†"
@@ -507,7 +529,7 @@ const publications = [
     venue: "ACM MM 2025",
     type: "Conference",
     year: "2025",
-    note: "",
+    note: "Paper Digest · ranked 11th (March 2026)",
     image: asset("images/Embodied-R.png"),
     link: "https://doi.org/10.1145/3746027.3755703",
     authors: "Baining Zhao*, Ziyou Wang*, Jianjie Fang*, Chen Gao, Fanhang Man, Jinqiang Cui, Xin Wang, Xinlei Chen†, Yong Li, Wenwu Zhu"
@@ -574,7 +596,8 @@ const publications = [
   },
   {
     title: "Distill Drops into Data: Event-based Rain-Background Decomposition Network",
-    venue: "ACM MobiCom 2024 (WKS)",
+    venue: "ACM MobiCom 2024 Workshop",
+    hostVenueKey: "MobiCom",
     type: "Conference",
     year: "2024",
     note: "",
@@ -662,7 +685,8 @@ const publications = [
   },
   {
     title: "Califormer: Leveraging Unlabeled Measurements to Calibrate Sensors with Self-supervised Learning",
-    venue: "ACM UbiComp CPD 2023 (WKS)",
+    venue: "ACM UbiComp CPD 2023 Workshop",
+    hostVenueKey: "UbiComp",
     type: "Conference",
     year: "2023",
     note: "",
@@ -672,7 +696,8 @@ const publications = [
   },
   {
     title: "DeliverSense: Efficient Delivery Drone Scheduling for Crowdsensing with Deep Reinforcement Learning",
-    venue: "ACM UbiComp CPD 2022 (WKS)",
+    venue: "ACM UbiComp CPD 2022 Workshop",
+    hostVenueKey: "UbiComp",
     type: "Conference",
     year: "2022",
     note: "",
@@ -682,7 +707,8 @@ const publications = [
   },
   {
     title: "PGA: Physics Guided and Adaptive Approach for Mobile Fine-Grained Air Pollution Estimation",
-    venue: "ACM UbiComp CPD 2018 (WKS)",
+    venue: "ACM UbiComp CPD 2018 Workshop",
+    hostVenueKey: "UbiComp",
     type: "Conference",
     year: "2018",
     note: "",
@@ -714,8 +740,8 @@ const publications = [
     title: "STeP-Diff: Spatio-Temporal Physics-Informed Diffusion Models for Mobile Fine-Grained Pollution Forecasting",
     venue: "IEEE TKDE",
     type: "Journal",
-    year: "2025",
-    note: "",
+    year: "2026",
+    note: "Featured article · June 2026 cover",
     image: asset("images/STiP-Diff.jpg"),
     link: "https://ieeexplore.ieee.org/document/11456773",
     authors: "Nan Zhou, Weijie Hong, Huandong Wang, Jianfeng Zheng, Qiuhua Wang, Yali Song, Xiao-Ping Zhang, Yong Li, Xinlei Chen†"
@@ -799,7 +825,7 @@ const publications = [
     venue: "IEEE TMC",
     type: "Journal",
     year: "2025",
-    note: "CCF-A, SCI Q1, IF:7.7",
+    note: "",
     image: asset("images/SmartSpr.png"),
     link: "https://ieeexplore.ieee.org/iel8/7755/4358975/10944224.pdf",
     authors: "Ji Luo, Zijian Xiao, Zuxin Li, Xuecheng Chen, Chaopeng Hong, Xiao-Ping Zhang, Xinlei Chen†"
@@ -809,7 +835,7 @@ const publications = [
     venue: "IEEE TMC",
     type: "Journal",
     year: "2025",
-    note: "CCF-A, SCI Q1, IF:7.7",
+    note: "",
     image: asset("images/CatUA.png"),
     link: "https://ieeexplore.ieee.org/document/10962560",
     authors: "Nan Zhou*, Yuxuan Liu*, Haoyang Wang*, Fanhang Man, Jingao Xu, Fan Dang, Chaopeng Hong, Yunhao Liu, Xiao-Ping Zhang, Xinlei Chen†"
@@ -977,77 +1003,102 @@ const publications = [
 
 const awards = [
   {
-    title: "Selected in Elsevier's World's Top 2% Scientists (Single-year Impact)",
+    title: "Stanford/Elsevier World’s Top 2% Scientists",
     years: "2023–2026",
-    organization: "Stanford/Elsevier",
+    organization: "Single-year impact list, four consecutive years (2023–2026).",
     highlight: true
   },
   {
-    title: "Runner-up for Best Paper Award",
+    title: "Best Paper Runner-Up, ACM KDD 2026",
+    venueKey: "KDD",
+    hostVenue: true,
     years: "2026",
-    organization: "KDD (Dataset &amp; Benchmarks Track)",
+    organization: "FireSentry · Datasets and Benchmarks Track · top 2 of 182 accepted papers (1.10%).",
     highlight: true
   },
   {
-    title: "Selected as the Cover Paper",
+    title: "Featured Article and June 2026 Cover, IEEE TKDE",
+    venueKey: "IEEE TKDE",
     years: "2026",
-    organization: 'Paper: <em>STeP-Diff: Spatio-Temporal Physics-Informed Diffusion Models for Mobile Fine-Grained Pollution Forecasting</em><br>IEEE Transactions on Knowledge and Data Engineering (TKDE)',
+    organization: "STeP-Diff · one article featured from 51 accepted papers (1.96%).",
     highlight: true
   },
   {
     title: "Outstanding Reviewer Award",
+    venueKey: "SenSys",
     years: "2026",
     organization: "ACM SenSys"
   },
   {
     title: "Best Paper Finalist",
+    venueKey: "IROS",
+    hostVenue: true,
     years: "2026",
     organization: "IROS SeMaNa Workshop (Supervised Student Qiuyi Gu etc.)"
   },
   {
-    title: "Academic Rising Star Award",
+    title: "Academic Rising Star Award, Tsinghua SIGS (2026)",
     years: "2026",
-    organization: "Shenzhen International Graduate School, Tsinghua University (supervised student Nan Zhou). Highest academic honor for students in Tsinghua.",
+    organization: "Doctoral advisee Nan Zhou received the award, which recognizes about 10 graduate students annually. SIGS reported an enrollment of 6,100 in May 2026.",
     highlight: true
+  },
+  {
+    title: "Embodied-R ranked 11th on Paper Digest’s list of influential ACM MM 2025 papers",
+    years: "2026",
+    organization: "March 2026 edition.",
+    source: "https://resources.paperdigest.org/2026/03/most-influential-mm-papers-2026-03-version/",
+    venueKey: "MM",
+    hostVenue: true
   },
   {
     title: "Silver Medal",
     years: "2025",
-    organization: "50th International Exhibition of Inventions of Geneva"
+    organization: "50th International Exhibition of Inventions of Geneva · doctoral advisees Haoyang Wang and Zhuozhu Jian."
   },
   {
     title: "Best Paper Award",
+    venueKey: "ICLR",
+    hostVenue: true,
     years: "2025",
     organization: "ICLR 2025 Workshop on Embodied Intelligence with LLM in Open City Environment"
   },
   {
     title: "Best Paper Runner-up",
+    venueKey: "UbiComp",
+    hostVenue: true,
     years: "2025",
     organization: "ACM UbiComp/ISWC PICASSO Workshop"
   },
   {
     title: "Outstanding Scientific Research Innovation Award",
     years: "2025",
-    organization: "27th China Hi-Tech Fair (China's No.1 Technology Exhibition)"
+    organization: "27th China Hi-Tech Fair, 2025 · doctoral advisee Zhuozhu Jian."
   },
   {
-    title: "Outstanding Teacher of the Year",
+    title: "Annual Outstanding Educator Award",
     years: "2023–2025",
-    organization: "Shenzhen International Graduate School, Tsinghua University",
+    organization: "Tsinghua Shenzhen International Graduate School, 2023–2025.",
     highlight: true
   },
   {
-    title: "Second Place",
+    title: hawkeyeHonor,
+    source: srcWinners,
+    venueKey: "MobiCom",
+    hostVenue: true,
     years: "2025",
-    organization: "ACM MobiCom Student Research Competition (Supervised Students Wenhua Ding)"
+    organization: "Wenhua Ding (master’s student), for HawkEye."
   },
   {
     title: "Best Paper Award",
+    venueKey: "UbiComp",
+    hostVenue: true,
     years: "2023",
     organization: "ACM UbiComp CPD Workshop"
   },
   {
     title: "Best Paper Award",
+    venueKey: "UbiComp",
+    hostVenue: true,
     years: "2022",
     organization: "ACM UbiComp CPD Workshop"
   },
@@ -1059,16 +1110,22 @@ const awards = [
   },
   {
     title: "Best Poster Award",
+    venueKey: "IPSN",
+    hostVenue: true,
     years: "2017",
     organization: "ACM/IEEE IPSN"
   },
   {
     title: "Best Demo Award",
+    venueKey: "SenSys",
+    hostVenue: true,
     years: "2016",
     organization: "ACM SenSys"
   },
   {
     title: "Best Poster Runner-up Award",
+    venueKey: "SenSys",
+    hostVenue: true,
     years: "2016",
     organization: "ACM SenSys"
   },
@@ -1103,38 +1160,137 @@ const grants = [
 ];
 
 const conferenceServices = [
-  "<strong>ACM MobiCom</strong> — Technical Program Committee Member (2027); TPC Co-Chair, PICASSO Workshop (2024).",
-  "<strong>ACM SenSys</strong> — Technical Program Committee Member (2025-2027); Web Chair (2018); Outstanding Reviewer Award (2026).",
-  "Deputy Leader, Low-Altitude Working Group of Shenzhen International Graduate School, Tsinghua University (2025-present).",
-  "Deputy Director, Guangdong Engineering Technology Research Center of Low-Altitude Integrated Flight and Safe Evaluation (2026-present).",
-  "General Co-Chair, Strategy Seminar on Low-Altitude Intelligent Technology, IDI Department of Tsinghua SIGS (2026).",
-  "<strong>X-Lake Forum of Shenzhen</strong> — General Co-Chair, Workshop on Low-Altitude Intelligent Technology (2025); General Co-Chair, Workshop on Sustainable Development Technology (2024).",
-  "<strong>ACM BuildSys</strong> — Industrial Relations Chair (2024); Technical Program Committee Member (2024); Web Chair (2018).",
-  "Financial Co-Chair, IEEE ITW (2024).",
-  "Technical Program Committee Member, ACM HotMobile (2024).",
-  "Technical Program Committee Member, International Conference on Mobility, Sensing and Networking (MSN) (2023).",
-  "General Chair, 4th Tsinghua-Berkeley Shenzhen Institute (TBSI) Workshop on Learning Theory (2022).",
-  "<strong>IEEE ICPADS</strong> — IoT &amp; CPS Track Chair (2024); Technical Program Committee Member (2021).",
-  "<strong>ACM UbiComp</strong> — TPC Co-Chair, CPD Workshop (2021); General Co-Chair, CPD Workshop (2018-2020).",
-  "Competition Co-Chair, CPS-IoT Week (2020).",
-  "Technical Program Committee Member, IJCAI (2019-2020).",
-  "Technical Program Committee Member, AAAI (2019)."
+  "<strong>ACM MobiCom</strong> — Technical Program Committee Member (2027) · TPC Co-Chair, PICASSO Workshop (2024).",
+  "<strong>ACM SenSys</strong> — Technical Program Committee Member (2025–2027) · Web Chair (2018) · Outstanding Reviewer Award (2026).",
+  "<strong>Low-Altitude Working Group, Tsinghua SIGS</strong> — Deputy Leader (2025–present).",
+  "<strong>Guangdong Engineering Technology Research Center of Low-Altitude Integrated Flight and Safe Evaluation</strong> — Deputy Director (2026–present).",
+  "<strong>Strategy Seminar on Low-Altitude Intelligent Technology, IDI Department, Tsinghua SIGS</strong> — General Co-Chair (2026).",
+  "<strong>X-Lake Forum of Shenzhen</strong> — General Co-Chair, Workshop on Low-Altitude Intelligent Technology (2025) · General Co-Chair, Workshop on Sustainable Development Technology (2024).",
+  "<strong>ACM BuildSys</strong> — Industrial Relations Chair (2024) · Technical Program Committee Member (2024) · Web Chair (2018).",
+  "<strong>IEEE ITW</strong> — Financial Co-Chair (2024).",
+  "<strong>ACM HotMobile</strong> — Technical Program Committee Member (2024).",
+  "<strong>International Conference on Mobility, Sensing and Networking (MSN)</strong> — Technical Program Committee Member (2023).",
+  "<strong>4th Tsinghua-Berkeley Shenzhen Institute (TBSI) Workshop on Learning Theory</strong> — General Chair (2022).",
+  "<strong>IEEE ICPADS</strong> — IoT & CPS Track Chair (2024) · Technical Program Committee Member (2021).",
+  "<strong>ACM UbiComp</strong> — TPC Co-Chair, CPD Workshop (2021) · General Co-Chair, CPD Workshop (2018–2020).",
+  "<strong>CPS-IoT Week</strong> — Competition Co-Chair (2020).",
+  "<strong>IJCAI</strong> — Technical Program Committee Member (2019–2020).",
+  "<strong>AAAI</strong> — Technical Program Committee Member (2019)."
 ];
 
 const journalServices = [
-  "Associate Editor, Tsinghua Science and Technology (2026-present).",
-  "Guest Editor, npj Engineering Intelligence (2026).",
-  "Associate Editor, Signal, Image and Video Processing (Springer) (2024-present)."
+  "<strong>Tsinghua Science and Technology</strong> — Associate Editor (2026–present).",
+  "<strong>npj Engineering Intelligence</strong> — Guest Editor (2026).",
+  "<strong>Signal, Image and Video Processing</strong> — Associate Editor (2024–present) · Springer."
 ];
 
 const teaching = [
-  "Urban low altitude messenger, 2024-2026 Spring, Tsinghua University. <strong>(Teaching evaluation top 5% university wide)</strong>",
-  "Data Visualization, 2024-2026 Spring, Tsinghua University. <strong>(Teaching evaluation top 5% university wide)</strong>",
-  "Introduction to AIoT, 2024-2025 Fall, Tsinghua University. <strong>(Teaching evaluation top 5% university wide)</strong>",
-  "Data Visualization, 2022-2024 Spring, Tsinghua University.",
-  "Introduction to AIoT, 2023-2024 Fall, Tsinghua University.",
-  "Data Mining: Theory and Algorithms, 2022 Fall, Tsinghua University."
+  "<strong>Interdisciplinary Innovation Practice Course — Urban Low-Altitude Messenger</strong> · 65990272<br>Spring 2024, 2025 and 2026. <em>(Top 5% in university-wide teaching evaluations twice, in Spring 2025 and Spring 2026.)</em>",
+  "<strong>Data Visualization</strong> · 80240683<br>Spring 2022–2026 and Fall 2026. <em>(Top 5% in university-wide teaching evaluations twice, in Spring 2025 and Spring 2026.)</em>",
+  "<strong>Introduction to Artificial Intelligence of Things</strong> · 75990333<br>Fall 2023–2026. <em>(Top 5% in university-wide teaching evaluations in Fall 2024.)</em>",
+  "<strong>Data Mining: Theory and Algorithms</strong> · 80240372<br>Fall 2022, co-taught with Yansong Tang."
 ];
+
+const studentGroups = [
+  {
+    title: "Scholarships",
+    entries: [
+      ["National Graduate Scholarship", "Nan Zhou (PhD, 2026) and Haoyang Wang (PhD, 2024)."],
+      ["Tsinghua University and SIGS scholarships", "Advisees have received these scholarships more than 15 times since 2024."]
+    ]
+  },
+  {
+    title: "Academic Honors",
+    entries: [
+      ["Academic Rising Star Award, Tsinghua SIGS", "Nan Zhou (PhD, 2026)."],
+      ["Beijing Outstanding Graduate Honor", "Haoyang Wang (PhD, 2026), Chenyu Zhao (master’s, 2025) and Yuxuan Liu (master’s, 2024)."],
+      ["Tsinghua University Merit Graduate Honor", "Chenlong Wang and Ciyu Ruan (master’s, 2026)."],
+      ["Tsinghua University Merit Student Honor", "Ruishan Guo and Jianjie Fang (master’s, 2026)."]
+    ]
+  },
+  {
+    title: "Competition Awards",
+    entries: [
+      ["ECCV Workshop, EBMV Challenge", "Zhengli Zhang and Chi Liu (master’s) placed third in the Spatial Reasoning Track (2026)."],
+      [hawkeyeHonor, "Wenhua Ding (master’s student), for HawkEye.", srcWinners],
+      ["International Exhibition of Inventions of Geneva", "Haoyang Wang and Zhuozhu Jian (PhD) received a silver medal (2025)."]
+    ]
+  },
+  {
+    title: "Alumni Outcomes",
+    entries: [
+      ["Doctoral study", "Graduates have pursued doctoral study at Imperial College London, Duke University and Tsinghua University."],
+      ["Employment", "Others have joined organizations including Tencent, DiDi and Alibaba’s Taobao and Tmall Group."]
+    ]
+  }
+];
+
+// Venue-level sources and catalogue editions reviewed on 2026-12-02.
+const venueSources = {
+  areas: "https://csrankings.org/",
+  icore: "https://portal.core.edu.au/conf-ranks/?by=acronym&source=ICORE2026&search=",
+  ccf: "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+  acmJcr: "https://www.acm.org/media-center/2026/july/impact-factors-2026",
+  acmJcr2024: "https://www.acm.org/binaries/content/assets/press-releases/2025/july/news-release_impact_factors_2025_final.pdf",
+  ieeeJcr: "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-September-2026-CAPES.pdf"
+};
+
+const venueMetadata = {
+  AAAI: { area: "Artificial intelligence", icore: "A*", ccf: "A" },
+  ACL: { area: "Natural language processing", icore: "A*", ccf: "A" },
+  CVPR: { area: "Computer vision", icore: "A*", ccf: "A" },
+  ICCV: { area: "Computer vision", icore: "A*", ccf: "A" },
+  ICLR: { area: "Machine learning", icore: "A*", ccf: "A" },
+  ICME: { icore: "A", ccf: "B" },
+  ICML: { area: "Machine learning", icore: "A*", ccf: "A" },
+  ICRA: { area: "Robotics", icore: "A*", ccf: "B" },
+  INFOCOM: { icore: "A*", ccf: "A" },
+  IPSN: { ccf: "B" },
+  IROS: { area: "Robotics", icore: "A", ccf: "C" },
+  KDD: { area: "Machine learning", icore: "A*", ccf: "A" },
+  MM: { icore: "A*", catalogueName: "ACMMM", ccf: "A" },
+  MobiCom: { area: "Mobile computing", icore: "A*", ccf: "A" },
+  MobiSys: { area: "Mobile computing", icore: "A", ccf: "B" },
+  NeurIPS: { area: "Machine learning", icore: "A*", ccf: "A" },
+  SenSys: { area: "Mobile computing" },
+  UbiComp: { area: "Human-computer interaction", ccf: "A" },
+  "ACM CSUR": { jif: "30.4", quartile: "Q1", category: "Computer Science, Theory & Methods", jcrSource: venueSources.acmJcr },
+  "ACM TOSN": { jif: "4.7", jifYear: 2024, jcrSource: venueSources.acmJcr2024, ccf: "B" },
+  "ACM IMWUT": { jif: "4.5", jifYear: 2024, jcrSource: venueSources.acmJcr2024 },
+  "Building and Environment": { jif: "8.4", jcrSource: "https://shop.elsevier.com/journals/building-and-environment/0360-1323" },
+  "Information Fusion": { jif: "17.4", jcrSource: "https://shop.elsevier.com/journals/information-fusion/1566-2535" },
+  "IEEE TKDE": { jif: "11.6", quartile: "Q1", category: "Computer Science, Information Systems", ccf: "A" },
+  "IEEE TMC": { jif: "8.8", ccf: "A" },
+  "IEEE IoT-J": { jif: "8.7", ccf: "C" },
+  "IEEE RA-L": { jif: "5.3" },
+  "IEEE J-STSP": { jif: "8.5" },
+  "IEEE TON": { jif: "5.3", ccf: "A" },
+  "IEEE JSAC": { jif: "16.8", ccf: "A" },
+  "IEEE Communications Magazine": { jif: "8.3" }
+};
+
+function publicationVenueKey(item) {
+  if (item.type === "Journal") return item.venue;
+  // Match the venue and edition only. Workshop names and paper titles cannot inherit a rank.
+  return item.venue.match(/^(?:(?:ACM|IEEE) )?([A-Za-z]+) \d{4}(?: Oral| Highlight)?$/)?.[1];
+}
+
+function venueMarkup(key, hostVenue = false) {
+  const venue = venueMetadata[key];
+  if (!venue) return "";
+  const tags = [];
+  const add = (label, source, edition) => tags.push(
+    `<a href="${source}" title="${key} · ${edition}" target="_blank" rel="noreferrer">${label}</a>`
+  );
+  if (venue.area) add(`CSRankings · ${venue.area}`, venueSources.areas, "CSRankings areas, December 2026");
+  if (venue.icore) add(`ICORE ${venue.icore} (2026)`, venueSources.icore + (venue.catalogueName || key), "ICORE 2026");
+  const jcrSource = venue.jcrSource || venueSources.ieeeJcr;
+  const jifYear = venue.jifYear || 2025;
+  if (venue.quartile) add(`JCR ${venue.quartile} (${jifYear})`, jcrSource, venue.category);
+  if (venue.jif) add(`IF ${venue.jif} (${jifYear})`, jcrSource, `${jifYear} Journal Citation Reports`);
+  if (venue.ccf) add(`CCF ${venue.ccf}`, venueSources.ccf, "CCF catalogue, 7th edition (2026)");
+  return `<div class="venue-tags">${hostVenue ? "<span>Host venue</span>" : ""}${tags.join("")}</div>`;
+}
 
 const renderHtml = (container, html) => {
   container.innerHTML = html;
@@ -1197,6 +1353,18 @@ function renderResearch() {
   );
 }
 
+function projectMediaMarkup(item) {
+  if (item.mediaType === "video" && item.media) {
+    const poster = item.poster ? ` data-poster-src="${item.poster}"` : "";
+    const ahead = item.preloadAhead ? ' data-preload-ahead="true"' : "";
+    return `<video aria-label="${item.title}" data-src="${item.media}"${poster}${ahead} muted loop playsinline controls preload="none"></video>`;
+  }
+  if (item.mediaType === "image" && item.media) {
+    return `<img src="${item.media}" alt="${item.title}" loading="lazy">`;
+  }
+  return `<span class="project-placeholder">${item.placeholder || "Video forthcoming."}</span>`;
+}
+
 function renderProjects() {
   const list = document.querySelector("#project-list");
   renderHtml(
@@ -1211,32 +1379,24 @@ function renderProjects() {
             </div>
             <div class="project-grid">
               ${group.items
-                .map((item) => {
-                  const poster = item.poster ? ` data-poster-src="${item.poster}"` : "";
-                  const preloadAhead = item.preloadAhead ? ` data-preload-ahead="true"` : "";
-                  const media =
-                    item.mediaType === "video"
-                      ? `<video data-src="${item.media}"${poster}${preloadAhead} muted loop playsinline controls preload="none"></video>`
-                      : `<img src="${item.media}" alt="${item.title}">`;
-
-                  return `
+                .map((item) => `
                     <article class="project-card">
-                      <div class="project-media">${media}</div>
+                      <div class="project-media">${projectMediaMarkup(item)}</div>
                       <div class="project-body">
-                        <div class="project-meta-row">
+                        ${item.venue ? `<div class="project-meta-row">
                           <span class="project-venue">${item.venue}</span>
                           ${
                             item.link
                               ? `<a class="project-paper-link" href="${item.link}" target="_blank" rel="noreferrer">${item.linkLabel || "Paper"}</a>`
                               : ""
                           }
-                        </div>
+                        </div>` : ""}
                         <h3>${item.title}</h3>
-                        <p>${item.text}</p>
+                        ${item.text ? `<p>${item.text}</p>` : ""}
+                        ${item.honor ? `<p class="project-honor"><a href="${srcWinners}" target="_blank" rel="noreferrer">Wenhua Ding · ${item.honor}</a></p>` : ""}
                       </div>
                     </article>
-                  `;
-                })
+                  `)
                 .join("")}
             </div>
           </div>
@@ -1249,10 +1409,10 @@ function renderProjects() {
 function publicationMarkup(item) {
   const note = item.note ? `<span>${item.note}</span>` : "";
   return `
-    <article class="publication-item" data-type="${item.type}" data-year="${item.year}">
-      <div class="publication-thumb">
+    <article class="publication-item${item.image ? "" : " text-only"}" data-type="${item.type}" data-year="${item.year}">
+      ${item.image ? `<div class="publication-thumb">
         <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" fetchpriority="low">
-      </div>
+      </div>` : ""}
       <div>
         <h3>${item.title}</h3>
         <div class="publication-meta">
@@ -1261,8 +1421,9 @@ function publicationMarkup(item) {
           <span>${item.type}</span>
           ${note}
         </div>
+        ${venueMarkup(item.hostVenueKey || publicationVenueKey(item), item.hostVenue || Boolean(item.hostVenueKey))}
         <p class="publication-authors">${item.authors}</p>
-        <a class="publication-link" href="${item.link}" target="_blank" rel="noreferrer">Paper</a>
+        ${item.link ? `<a class="publication-link" href="${item.link}" target="_blank" rel="noreferrer">Paper</a>` : ""}
       </div>
     </article>
   `;
@@ -1403,6 +1564,7 @@ function setupLazyProjectMedia() {
 function renderPublications() {
   const list = document.querySelector("#publication-list");
   const filterHost = document.querySelector("#publication-filters");
+  const count = document.querySelector("#publication-count");
   const typeFilters = ["All", "Conference", "Journal"];
   const yearFilters = [
     "All years",
@@ -1419,7 +1581,7 @@ function renderPublications() {
         ${typeFilters
           .map(
             (filter, index) =>
-              `<button type="button" class="${index === 0 ? "active" : ""}" data-filter-group="type" data-filter="${filter}">${filter}</button>`
+              `<button type="button" aria-pressed="${index === 0}" class="${index === 0 ? "active" : ""}" data-filter-group="type" data-filter="${filter}">${filter}</button>`
           )
           .join("")}
       </div>
@@ -1428,14 +1590,23 @@ function renderPublications() {
         ${yearFilters
           .map(
             (filter, index) =>
-              `<button type="button" class="${index === 0 ? "active" : ""}" data-filter-group="year" data-filter="${filter}">${filter}</button>`
+              `<button type="button" aria-pressed="${index === 0}" class="${index === 0 ? "active" : ""}" data-filter-group="year" data-filter="${filter}">${filter}</button>`
           )
           .join("")}
       </div>
     `
   );
 
-  renderHtml(list, publications.map(publicationMarkup).join(""));
+  // Array.sort is stable, preserving the editorial order within each priority.
+  const byEdition = [...publications].sort((a, b) =>
+    Number(b.year) - Number(a.year) ||
+    Number(publicationVenueKey(b) === "SenSys") - Number(publicationVenueKey(a) === "SenSys")
+  );
+  renderHtml(list, byEdition.map(publicationMarkup).join(""));
+  function updateCount(total) {
+    count.textContent = `Showing ${total} selected publication${total === 1 ? "" : "s"}`;
+  }
+  updateCount(byEdition.length);
 
   filterHost.addEventListener("click", (event) => {
     const button = event.target.closest("button");
@@ -1444,18 +1615,23 @@ function renderPublications() {
     const group = button.dataset.filterGroup;
     filterHost
       .querySelectorAll(`button[data-filter-group="${group}"]`)
-      .forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
+      .forEach((item) => {
+        item.classList.toggle("active", item === button);
+        item.setAttribute("aria-pressed", String(item === button));
+      });
 
     const activeType = filterHost.querySelector('button[data-filter-group="type"].active').dataset.filter;
     const activeYear = filterHost.querySelector('button[data-filter-group="year"].active').dataset.filter;
 
+    let visible = 0;
     list.querySelectorAll(".publication-item").forEach((item) => {
       const matchesType = activeType === "All" || item.dataset.type === activeType;
       const matchesYear = activeYear === "All years" || item.dataset.year === activeYear;
       const shouldShow = matchesType && matchesYear;
       item.classList.toggle("is-filtered-out", !shouldShow);
+      if (shouldShow) visible++;
     });
+    updateCount(visible);
   });
 }
 
@@ -1474,8 +1650,9 @@ function renderAwards() {
           <li class="award-row${item.highlight ? " is-highlight" : ""}">
             <span class="award-years">${item.years}</span>
             <div class="award-details">
-              <h3 class="award-title">${item.title}</h3>
+              <h3 class="award-title"><strong>${item.source ? `<a href="${item.source}" target="_blank" rel="noreferrer">${item.title}</a>` : item.title}</strong></h3>
               <p class="award-organization">${item.organization}</p>
+              ${venueMarkup(item.venueKey, item.hostVenue)}
             </div>
           </li>
         `
@@ -1486,27 +1663,33 @@ function renderAwards() {
 
 function setupActiveNavigation() {
   const navLinks = [...document.querySelectorAll(".quick-nav a")];
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter(Boolean);
+  const sections = navLinks.map((link) => document.querySelector(link.hash));
+  const topbar = document.querySelector(".topbar");
+  let frame = 0;
+  let activeSection;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = `#${entry.target.id}`;
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.getAttribute("href") === id);
-        });
-      });
-    },
-    {
-      rootMargin: "-30% 0px -58% 0px",
-      threshold: 0.01
-    }
-  );
+  function update() {
+    frame = 0;
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const readingLine = Math.max(topbar.offsetHeight + 24, window.innerHeight / 4);
+    const current = atBottom ? sections.at(-1) :
+      sections.filter((section) => section.getBoundingClientRect().top <= readingLine).at(-1) || sections[0];
+    if (current === activeSection) return;
+    activeSection = current;
+    navLinks.forEach((link) => {
+      const active = link.hash === `#${current.id}`;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
 
-  sections.forEach((section) => observer.observe(section));
+  function scheduleUpdate() {
+    if (!frame) frame = window.requestAnimationFrame(update);
+  }
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate);
+  update();
 }
 
 function init() {
@@ -1521,6 +1704,15 @@ function init() {
   renderSimpleList("#conference-service-list", conferenceServices);
   renderSimpleList("#journal-service-list", journalServices);
   renderSimpleList("#teaching-list", teaching);
+  renderHtml(document.querySelector("#student-groups"), studentGroups.map((group) => `
+    <div class="student-group">
+      <h4>${group.title}</h4>
+      <ul>${group.entries.map(([name, detail, source]) => `
+        <li><strong>${source ? `<a href="${source}" target="_blank" rel="noreferrer">${name}</a>` : name}</strong>
+          <span>${detail}</span></li>
+      `).join("")}</ul>
+    </div>
+  `).join(""));
   setupActiveNavigation();
 }
 
