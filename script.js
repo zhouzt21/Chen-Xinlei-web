@@ -187,7 +187,7 @@ const projectGroups = [
       {
         title: "Drone Dynamics From Propeller Motion",
         venue: "ACM SenSys 2026",
-        text: "A ground-based event camera measures how fast a drone’s propellers spin. In flight tests, the system estimated rotational speed with <strong>0.23% error at 3 ms sensing latency</strong>.",
+        text: "A ground-based event camera <strong>reads differences in propeller speed to infer flight commands</strong> such as pitch, roll and yaw. In indoor tests, propeller-speed estimates had 0.23% mean relative error, with about 3 ms sensing latency.",
         link: "https://arxiv.org/abs/2511.13100",
         mediaType: "video",
         media: asset("video/基于高频视觉的无人机.mp4"),
@@ -197,7 +197,7 @@ const projectGroups = [
       {
         title: "Long-range Drone Discovery",
         venue: "Project Video",
-        text: "EventRadar uses the periodic motion of spinning propellers to detect <strong>small drones up to 1.5 km away</strong> with a portable event camera.",
+        text: "When a distant drone spans only a few pixels, EventRadar <strong>detects the repeating visual signal from its spinning propellers</strong>. Field tests reached a detection range of 1.5 km.",
         link: "https://zhouzt21.github.io/EventRadar-web/",
         linkLabel: "ACM SenSys 2026 Demo",
         mediaType: "video",
@@ -207,7 +207,7 @@ const projectGroups = [
       {
         title: "Thin Obstacle Detection",
         venue: "ACM MobiCom 2025 Poster",
-        text: "SkyShield picks out <strong>submillimeter kite strings</strong> from the event patterns left by a moving line. The detector ran in 21.2 ms in the reported tests.",
+        text: "As a thin line moves across the image, <strong>its two edges leave neighboring traces of brightening and darkening</strong>. SkyShield uses this pattern to detect obstacles including a 0.33 mm kite string.",
         link: "https://doi.org/10.1145/3680207.3765671",
         mediaType: "video",
         media: asset("video/thin-obstacle-detection-en.mp4"),
@@ -216,7 +216,7 @@ const projectGroups = [
       {
         title: "In-flight Obstacle Avoidance",
         venue: "ACM MobiCom 2025 Demo",
-        text: "HawkEye combines event-camera motion cues with LiDAR depth so a drone can <strong>steer around an incoming object in flight</strong>. In the indoor test, it changes course to avoid a shuttlecock.",
+        text: "HawkEye <strong>combines event-camera motion with LiDAR depth to decide whether to steer or brake</strong>. In the indoor demo, the drone turns around an incoming shuttlecock and brakes for a closer obstacle.",
         link: "https://dl.acm.org/doi/10.1145/3680207.3765594",
         mediaType: "video",
         media: asset("video/室内机载高灵敏避障.mp4"),
@@ -227,7 +227,7 @@ const projectGroups = [
       {
         title: "High-speed Outdoor Avoidance",
         venue: "ACM MobiCom 2025 Demo",
-        text: "In outdoor flight, the drone reacts to <strong>a moving obstacle against a cluttered background</strong>. HawkEye’s outdoor tests tracked balls thrown at different speeds and angles.",
+        text: "HawkEye <strong>uses event-camera motion to correct motion distortion in LiDAR measurements of a moving object</strong>. The outdoor clip shows the drone responding to an obstacle against trees and buildings.",
         link: "https://dl.acm.org/doi/10.1145/3680207.3765594",
         mediaType: "video",
         media: asset("video/室外高速无人机.mp4"),
@@ -236,7 +236,7 @@ const projectGroups = [
       {
         title: "Event-camera Deraining",
         venue: "ICCV 2025",
-        text: "PRE-Mamba separates rain from scene motion directly in the event stream. In the paper’s benchmark it ran <strong>204.5× faster than EDnCNN</strong> and processed one million events in about 0.4 s.",
+        text: "PRE-Mamba <strong>distinguishes rain from scene motion by tracking event patterns across two time scales</strong>. On 100,000 events, inference was 204.5× faster than EDnCNN on an RTX A6000.",
         link: "https://arxiv.org/abs/2505.05307",
         mediaType: "video",
         media: asset("video/去雨演示.mov"),
@@ -246,7 +246,7 @@ const projectGroups = [
       {
         title: "Precision Drone Landing",
         venue: "ACM SenSys 2025",
-        text: "A ground station combines mmWave radar and an event camera to track a descending drone. The SenSys system reported <strong>3.58 ms average end-to-end localization latency</strong>.",
+        text: "To track a descending drone, the ground station <strong>pairs the event camera’s bearing estimate with the radar’s range measurement</strong>. Mean end-to-end localization latency was 3.58 ms.",
         link: "https://dl.acm.org/doi/10.1145/3715014.3722048",
         mediaType: "video",
         media: asset("video/mmeloc.mp4"),
@@ -261,7 +261,7 @@ const projectGroups = [
       {
         title: "Controllable Aerial World Modeling",
         venue: "ACM MM 2025",
-        text: "AirScape generates aerial video from <strong>instructions about how the drone should move</strong>. A command can combine sideways flight and rotation to keep a landmark in view.",
+        text: "AirScape <strong>predicts how the aerial view will change under a specified flight motion</strong>. A single command can combine sideways flight and a turn to keep a landmark in view.",
         link: "https://doi.org/10.1145/3746027.3758180",
         mediaType: "video",
         media: asset("video/AirScape.mp4"),
@@ -271,7 +271,7 @@ const projectGroups = [
       {
         title: "Embodied Spatial Reasoning",
         venue: "ACM MM 2025",
-        text: "One model describes the scene and a second reasons across frames. In the collaboration ablation, this raised average accuracy <strong>from 34.8% to 51.1%</strong>.",
+        text: "Embodied-R <strong>separates reading each frame from reasoning across frames</strong>. A large vision-language model describes what it sees, and a smaller language model infers spatial relationships. In the collaboration ablation, mean accuracy rose from 34.8% to 51.1%.",
         link: "https://doi.org/10.1145/3746027.3755703",
         mediaType: "video",
         media: asset("video/Embodied-R.mp4"),
@@ -280,7 +280,7 @@ const projectGroups = [
       {
         title: "Question-guided Drone Perception",
         venue: "Project Demo 2026",
-        text: "Given a question, ActiveFly <strong>chooses where to fly for a better look</strong> and uses the new view to answer. The demo connects observation planning to flight control.",
+        text: "ActiveFly <strong>uses the question to choose its next viewpoint</strong>. When the first view leaves the answer unclear, the drone moves to gather more visual evidence.",
         link: "https://lvmolvmo.github.io/ActiveFly/",
         linkLabel: "Demo",
         mediaType: "video",
@@ -291,7 +291,7 @@ const projectGroups = [
       {
         title: "Indoor Target Navigation",
         venue: "Project Demo",
-        text: "Given the instruction <strong>“search for the podium,”</strong> the drone explores an indoor space to find the target.",
+        text: "Asked to find a podium, the drone <strong>uses visual cues to decide which rooms to search and which areas to skip</strong>. The video shows a closed door and the plan changing as the drone explores.",
         mediaType: "video",
         media: asset("video/室内无人机导航.mp4"),
         preloadAhead: true,
@@ -300,11 +300,11 @@ const projectGroups = [
       {
         title: "Large-scale Outdoor Search",
         venue: "Project Demo",
-        text: "The drone searches for a target <strong>across a campus-scale outdoor area</strong> that includes a sports field, roads and a lake.",
+        text: "In a staged campus search, the drone <strong>uses the person’s last known route to prioritize search areas and updates the map as it gathers aerial observations</strong>. It then zooms in to check a possible match.",
         link: "",
         mediaType: "video",
-        media: asset("video/室外大尺度复杂环境无人机目标搜索demo_draft（1.8第一版）.mp4"),
-        poster: localAsset("images/project-video-cover-12.webp")
+        media: asset("video/large-scale-outdoor-search-en.mp4"),
+        poster: localAsset("images/large-scale-outdoor-search-en-poster.webp")
       }
     ]
   },
@@ -324,7 +324,7 @@ const projectGroups = [
       {
         title: "Multi-drone Strategic Play",
         venue: "NeurIPS 2025",
-        text: "VolleyBots uses volleyball to study <strong>how drones coordinate their moves and return the ball</strong>. The testbed combines agile flight control with team strategy.",
+        text: "VolleyBots <strong>links turn-by-turn team decisions to agile flight control</strong> in a drone volleyball testbed. Its tasks range from individual drills to cooperative rallies and competitive play.",
         link: "https://arxiv.org/abs/2502.01932",
         mediaType: "video",
         media: asset("video/颠球.mp4"),
@@ -333,7 +333,7 @@ const projectGroups = [
       {
         title: "Autonomous UAV Exploration",
         venue: "Project Demo",
-        text: "SCOPE builds a skeleton graph as the drone explores. Replanning the global route only when needed cut <strong>average computation cost by 86.9% in simulation</strong>.",
+        text: "SCOPE builds a skeleton graph as the drone explores so it can <strong>update the local flight path frequently and replan the global route only when needed</strong>. In simulation, this reduced average computation cost by 86.9%.",
         link: "https://arxiv.org/abs/2602.22707",
         linkLabel: "Preprint",
         mediaType: "video",
@@ -344,7 +344,7 @@ const projectGroups = [
       {
         title: "Multi-UAV Coordination",
         venue: "Project Demo",
-        text: "Several drones fly between stacks of blocks in an indoor arena. Three camera views show their flight from different angles, while <strong>a 3D point-cloud map takes shape</strong> alongside the footage.",
+        text: "Multiple UAVs fly through the same indoor obstacle course. <strong>Three camera views alongside an evolving 3D point cloud</strong> show how the flight unfolds around the obstacles.",
         mediaType: "video",
         media: asset("video/mult-drone-coordinate.mp4"),
         poster: localAsset("images/multi-uav-coordination-poster.webp")
@@ -872,7 +872,7 @@ const publications = [
   },
   {
     title: "LSync: A Universal Timeline-Synchronizing Solution for Live Streaming",
-    venue: "IEEE TON",
+    venue: "IEEE/ACM Transactions on Networking",
     type: "Journal",
     year: "2024",
     note: "",
@@ -1009,18 +1009,18 @@ const awards = [
     highlight: true
   },
   {
-    title: "Best Paper Runner-Up, ACM KDD 2026",
+    title: "Best Paper Runner-Up, ACM KDD 2026 (Top 1.10%)",
     venueKey: "KDD",
     hostVenue: true,
     years: "2026",
-    organization: "FireSentry · Datasets and Benchmarks Track · top 2 of 182 accepted papers (1.10%).",
+    organization: "FireSentry · Datasets and Benchmarks Track · top 2 of 182 accepted papers.",
     highlight: true
   },
   {
-    title: "Featured Article and June 2026 Cover, IEEE TKDE",
+    title: "Featured Article and June 2026 Cover, IEEE TKDE (Top 1.96%)",
     venueKey: "IEEE TKDE",
     years: "2026",
-    organization: "STeP-Diff · one article featured from 51 accepted papers (1.96%).",
+    organization: "STeP-Diff was the only article featured from a group of 51 accepted papers.",
     highlight: true
   },
   {
@@ -1032,20 +1032,21 @@ const awards = [
   {
     title: "Best Paper Finalist",
     venueKey: "IROS",
+    hideCCF: true,
     hostVenue: true,
     years: "2026",
-    organization: "IROS SeMaNa Workshop (Supervised Student Qiuyi Gu etc.)"
+    organization: "IROS SeMaNa Workshop · doctoral advisee Qiuyi Gu and coauthors."
   },
   {
     title: "Academic Rising Star Award, Tsinghua SIGS (2026)",
     years: "2026",
-    organization: "Doctoral advisee Nan Zhou received the award, which recognizes about 10 graduate students annually. SIGS reported an enrollment of 6,100 in May 2026.",
+    organization: '<strong>Approximately <a href="https://gzzdjs.sigs.tsinghua.edu.cn/2026/0210/c146a186/page.htm" target="_blank" rel="noreferrer">10 awardees annually</a> (≈0.16% of SIGS enrollment).</strong> Doctoral advisee Nan Zhou received the award in 2026. SIGS reported <a href="https://www.sigs.tsinghua.edu.cn/2026/0511/c7626a290783/page.htm" target="_blank" rel="noreferrer">6,100 students</a> in May 2026.',
     highlight: true
   },
   {
-    title: "Embodied-R ranked 11th on Paper Digest’s list of influential ACM MM 2025 papers",
+    title: "Embodied-R ranked 11th on Paper Digest’s ACM MM 2025 list (Top 0.88%)",
     years: "2026",
-    organization: "March 2026 edition.",
+    organization: 'March 2026 edition. The percentage uses the <a href="https://mail.acmmm.hosting2.acm.org/" target="_blank" rel="noreferrer">1,250 papers</a> accepted to the ACM MM 2025 research track as its reference.',
     source: "https://resources.paperdigest.org/2026/03/most-influential-mm-papers-2026-03-version/",
     venueKey: "MM",
     hostVenue: true
@@ -1159,9 +1160,13 @@ const grants = [
   "<strong>G1</strong> — Shenzhen Stabilization Support Program / Mean-Field Game-Based Collaborative Sensing in Multi-Agent Systems, 2022-2024, <strong>Role: PI</strong>, 600K CNY."
 ];
 
-const conferenceServices = [
-  "<strong>ACM MobiCom</strong> — Technical Program Committee Member (2027) · TPC Co-Chair, PICASSO Workshop (2024).",
+const professionalServices = [
   "<strong>ACM SenSys</strong> — Technical Program Committee Member (2025–2027) · Web Chair (2018) · Outstanding Reviewer Award (2026).",
+  "<strong>ACM MobiCom</strong> — Technical Program Committee Member (2027) · TPC Co-Chair, PICASSO Workshop (2024).",
+  "<strong>ACM WWW</strong> — Area Chair (2027).",
+  "<strong>Tsinghua Science and Technology</strong> — Associate Editor (2026–present).",
+  "<strong>Signal, Image and Video Processing</strong> — Associate Editor (2024–present).",
+  "<strong>npj Engineering Intelligence</strong> — Guest Editor (2026).",
   "<strong>Low-Altitude Working Group, Tsinghua SIGS</strong> — Deputy Leader (2025–present).",
   "<strong>Guangdong Engineering Technology Research Center of Low-Altitude Integrated Flight and Safe Evaluation</strong> — Deputy Director (2026–present).",
   "<strong>Strategy Seminar on Low-Altitude Intelligent Technology, IDI Department, Tsinghua SIGS</strong> — General Co-Chair (2026).",
@@ -1171,17 +1176,11 @@ const conferenceServices = [
   "<strong>ACM HotMobile</strong> — Technical Program Committee Member (2024).",
   "<strong>International Conference on Mobility, Sensing and Networking (MSN)</strong> — Technical Program Committee Member (2023).",
   "<strong>4th Tsinghua-Berkeley Shenzhen Institute (TBSI) Workshop on Learning Theory</strong> — General Chair (2022).",
-  "<strong>IEEE ICPADS</strong> — IoT & CPS Track Chair (2024) · Technical Program Committee Member (2021).",
+  "<strong>IEEE ICPADS</strong> — IoT &amp; CPS Track Co-Chair (2024) · Technical Program Committee Member (2021).",
   "<strong>ACM UbiComp</strong> — TPC Co-Chair, CPD Workshop (2021) · General Co-Chair, CPD Workshop (2018–2020).",
   "<strong>CPS-IoT Week</strong> — Competition Co-Chair (2020).",
   "<strong>IJCAI</strong> — Technical Program Committee Member (2019–2020).",
   "<strong>AAAI</strong> — Technical Program Committee Member (2019)."
-];
-
-const journalServices = [
-  "<strong>Tsinghua Science and Technology</strong> — Associate Editor (2026–present).",
-  "<strong>npj Engineering Intelligence</strong> — Guest Editor (2026).",
-  "<strong>Signal, Image and Video Processing</strong> — Associate Editor (2024–present) · Springer."
 ];
 
 const teaching = [
@@ -1191,48 +1190,15 @@ const teaching = [
   "<strong>Data Mining: Theory and Algorithms</strong> · 80240372<br>Fall 2022, co-taught with Yansong Tang."
 ];
 
-const studentGroups = [
-  {
-    title: "Scholarships",
-    entries: [
-      ["National Graduate Scholarship", "Nan Zhou (PhD, 2026) and Haoyang Wang (PhD, 2024)."],
-      ["Tsinghua University and SIGS scholarships", "Advisees have received these scholarships more than 15 times since 2024."]
-    ]
-  },
-  {
-    title: "Academic Honors",
-    entries: [
-      ["Academic Rising Star Award, Tsinghua SIGS", "Nan Zhou (PhD, 2026)."],
-      ["Beijing Outstanding Graduate Honor", "Haoyang Wang (PhD, 2026), Chenyu Zhao (master’s, 2025) and Yuxuan Liu (master’s, 2024)."],
-      ["Tsinghua University Merit Graduate Honor", "Chenlong Wang and Ciyu Ruan (master’s, 2026)."],
-      ["Tsinghua University Merit Student Honor", "Ruishan Guo and Jianjie Fang (master’s, 2026)."]
-    ]
-  },
-  {
-    title: "Competition Awards",
-    entries: [
-      ["ECCV Workshop, EBMV Challenge", "Zhengli Zhang and Chi Liu (master’s) placed third in the Spatial Reasoning Track (2026)."],
-      [hawkeyeHonor, "Wenhua Ding (master’s student), for HawkEye.", srcWinners],
-      ["International Exhibition of Inventions of Geneva", "Haoyang Wang and Zhuozhu Jian (PhD) received a silver medal (2025)."]
-    ]
-  },
-  {
-    title: "Alumni Outcomes",
-    entries: [
-      ["Doctoral study", "Graduates have pursued doctoral study at Imperial College London, Duke University and Tsinghua University."],
-      ["Employment", "Others have joined organizations including Tencent, DiDi and Alibaba’s Taobao and Tmall Group."]
-    ]
-  }
-];
-
-// Venue-level sources and catalogue editions reviewed on 2026-12-02.
 const venueSources = {
   areas: "https://csrankings.org/",
   icore: "https://portal.core.edu.au/conf-ranks/?by=acronym&source=ICORE2026&search=",
-  ccf: "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+  ccf: "https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml",
   acmJcr: "https://www.acm.org/media-center/2026/july/impact-factors-2026",
   acmJcr2024: "https://www.acm.org/binaries/content/assets/press-releases/2025/july/news-release_impact_factors_2025_final.pdf",
-  ieeeJcr: "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-September-2026-CAPES.pdf"
+  ieeeJcr: "https://open.ieee.org/wp-content/uploads/IEEE-Title-List-September-2026-CAPES.pdf",
+  jcr2024: "https://uefiscdi.gov.ro/resource-865584-JCR_2024.iunie2025.pdf",
+  jcr2025: "https://uefiscdi.gov.ro/resource-832709-JCR-2025.iunie-2026.site.pdf"
 };
 
 const venueMetadata = {
@@ -1254,19 +1220,20 @@ const venueMetadata = {
   NeurIPS: { area: "Machine learning", icore: "A*", ccf: "A" },
   SenSys: { area: "Mobile computing" },
   UbiComp: { area: "Human-computer interaction", ccf: "A" },
-  "ACM CSUR": { jif: "30.4", quartile: "Q1", category: "Computer Science, Theory & Methods", jcrSource: venueSources.acmJcr },
-  "ACM TOSN": { jif: "4.7", jifYear: 2024, jcrSource: venueSources.acmJcr2024, ccf: "B" },
-  "ACM IMWUT": { jif: "4.5", jifYear: 2024, jcrSource: venueSources.acmJcr2024 },
-  "Building and Environment": { jif: "8.4", jcrSource: "https://shop.elsevier.com/journals/building-and-environment/0360-1323" },
-  "Information Fusion": { jif: "17.4", jcrSource: "https://shop.elsevier.com/journals/information-fusion/1566-2535" },
+  "ACM CSUR": { jif: "30.4", quartile: "Q1", category: "Computer Science, Theory & Methods", quartileSource: venueSources.jcr2025, jcrSource: venueSources.acmJcr },
+  "ACM TOSN": { jif: "4.7", jifYear: 2024, quartile: "Q1", category: "Computer Science, Information Systems", quartileSource: venueSources.jcr2024, jcrSource: venueSources.acmJcr2024, ccf: "B" },
+  "ACM IMWUT": { jif: "4.5", jifYear: 2024, quartile: "Q1", category: "Computer Science, Information Systems", quartileSource: venueSources.jcr2024, jcrSource: venueSources.acmJcr2024 },
+  "Building and Environment": { jif: "8.4", quartile: "Q1", category: "Construction & Building Technology", quartileSource: venueSources.jcr2025, jcrSource: "https://shop.elsevier.com/journals/building-and-environment/0360-1323" },
+  "Information Fusion": { jif: "17.4", quartile: "Q1", category: "Computer Science, Artificial Intelligence", quartileSource: venueSources.jcr2025, jcrSource: "https://shop.elsevier.com/journals/information-fusion/1566-2535" },
   "IEEE TKDE": { jif: "11.6", quartile: "Q1", category: "Computer Science, Information Systems", ccf: "A" },
-  "IEEE TMC": { jif: "8.8", ccf: "A" },
-  "IEEE IoT-J": { jif: "8.7", ccf: "C" },
-  "IEEE RA-L": { jif: "5.3" },
-  "IEEE J-STSP": { jif: "8.5" },
-  "IEEE TON": { jif: "5.3", ccf: "A" },
-  "IEEE JSAC": { jif: "16.8", ccf: "A" },
-  "IEEE Communications Magazine": { jif: "8.3" }
+  "IEEE TMC": { jif: "8.8", quartile: "Q1", ccf: "A" },
+  "IEEE IoT-J": { jif: "8.7", quartile: "Q1", ccf: "C" },
+  "IEEE RA-L": { jif: "5.3", quartile: "Q2" },
+  "IEEE J-STSP": { jif: "8.5", quartile: "Q1" },
+  // The September 2026 IEEE title list assigns the JCR metrics to the former joint title.
+  "IEEE/ACM Transactions on Networking": { jif: "5.3", quartile: "Q1", ccf: "A" },
+  "IEEE JSAC": { jif: "16.8", quartile: "Q1", ccf: "A" },
+  "IEEE Communications Magazine": { jif: "8.3", quartile: "Q1" }
 };
 
 function publicationVenueKey(item) {
@@ -1275,7 +1242,7 @@ function publicationVenueKey(item) {
   return item.venue.match(/^(?:(?:ACM|IEEE) )?([A-Za-z]+) \d{4}(?: Oral| Highlight)?$/)?.[1];
 }
 
-function venueMarkup(key, hostVenue = false) {
+function venueMarkup(key, { hostVenue = false, year, hideCCF = false } = {}) {
   const venue = venueMetadata[key];
   if (!venue) return "";
   const tags = [];
@@ -1286,9 +1253,14 @@ function venueMarkup(key, hostVenue = false) {
   if (venue.icore) add(`ICORE ${venue.icore} (2026)`, venueSources.icore + (venue.catalogueName || key), "ICORE 2026");
   const jcrSource = venue.jcrSource || venueSources.ieeeJcr;
   const jifYear = venue.jifYear || 2025;
-  if (venue.quartile) add(`JCR ${venue.quartile} (${jifYear})`, jcrSource, venue.category);
+  if (venue.quartile) {
+    const scope = venue.category || "IEEE title list, September 2026";
+    add(`JCR ${venue.quartile} (${jifYear})`, venue.quartileSource || jcrSource, `${jifYear} JIF quartile, ${scope}`);
+  }
   if (venue.jif) add(`IF ${venue.jif} (${jifYear})`, jcrSource, `${jifYear} Journal Citation Reports`);
-  if (venue.ccf) add(`CCF ${venue.ccf}`, venueSources.ccf, "CCF catalogue, 7th edition (2026)");
+  // The 7th edition lists the pre-merger ACM Conference on Embedded Networked Sensor Systems.
+  const ccf = key === "SenSys" && Number(year) < 2026 ? "B" : venue.ccf;
+  if (ccf && !hideCCF) add(`CCF ${ccf}`, venueSources.ccf, "CCF catalogue, 7th edition (2026)");
   return `<div class="venue-tags">${hostVenue ? "<span>Host venue</span>" : ""}${tags.join("")}</div>`;
 }
 
@@ -1421,7 +1393,7 @@ function publicationMarkup(item) {
           <span>${item.type}</span>
           ${note}
         </div>
-        ${venueMarkup(item.hostVenueKey || publicationVenueKey(item), item.hostVenue || Boolean(item.hostVenueKey))}
+        ${venueMarkup(item.hostVenueKey || publicationVenueKey(item), { year: item.year, hostVenue: item.hostVenue || Boolean(item.hostVenueKey) })}
         <p class="publication-authors">${item.authors}</p>
         ${item.link ? `<a class="publication-link" href="${item.link}" target="_blank" rel="noreferrer">Paper</a>` : ""}
       </div>
@@ -1652,7 +1624,7 @@ function renderAwards() {
             <div class="award-details">
               <h3 class="award-title"><strong>${item.source ? `<a href="${item.source}" target="_blank" rel="noreferrer">${item.title}</a>` : item.title}</strong></h3>
               <p class="award-organization">${item.organization}</p>
-              ${venueMarkup(item.venueKey, item.hostVenue)}
+              ${venueMarkup(item.venueKey, { year: item.years, hostVenue: item.hostVenue, hideCCF: item.hideCCF })}
             </div>
           </li>
         `
@@ -1662,7 +1634,8 @@ function renderAwards() {
 }
 
 function setupActiveNavigation() {
-  const navLinks = [...document.querySelectorAll(".quick-nav a")];
+  const nav = document.querySelector(".quick-nav");
+  const navLinks = [...nav.querySelectorAll("a")];
   const sections = navLinks.map((link) => document.querySelector(link.hash));
   const topbar = document.querySelector(".topbar");
   let frame = 0;
@@ -1679,8 +1652,15 @@ function setupActiveNavigation() {
     navLinks.forEach((link) => {
       const active = link.hash === `#${current.id}`;
       link.classList.toggle("active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+      if (active) {
+        link.setAttribute("aria-current", "location");
+        const item = link.getBoundingClientRect();
+        const bar = nav.getBoundingClientRect();
+        if (item.left < bar.left) nav.scrollLeft += item.left - bar.left;
+        if (item.right > bar.right) nav.scrollLeft += item.right - bar.right;
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
   }
 
@@ -1701,18 +1681,8 @@ function init() {
   renderPublications();
   renderAwards();
   renderSimpleList("#grant-list", grants);
-  renderSimpleList("#conference-service-list", conferenceServices);
-  renderSimpleList("#journal-service-list", journalServices);
+  renderSimpleList("#professional-service-list", professionalServices);
   renderSimpleList("#teaching-list", teaching);
-  renderHtml(document.querySelector("#student-groups"), studentGroups.map((group) => `
-    <div class="student-group">
-      <h4>${group.title}</h4>
-      <ul>${group.entries.map(([name, detail, source]) => `
-        <li><strong>${source ? `<a href="${source}" target="_blank" rel="noreferrer">${name}</a>` : name}</strong>
-          <span>${detail}</span></li>
-      `).join("")}</ul>
-    </div>
-  `).join(""));
   setupActiveNavigation();
 }
 

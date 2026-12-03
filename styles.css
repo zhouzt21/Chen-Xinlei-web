@@ -22,6 +22,12 @@ html {
   scroll-padding-top: 86px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -83,7 +89,7 @@ a {
   max-width: min(900px, calc(100% - 220px));
   flex: 0 1 auto;
   gap: 6px;
-  justify-content: center;
+  justify-content: safe center;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -389,19 +395,6 @@ p {
   content: "";
 }
 
-.service-block + .service-block {
-  margin-top: 24px;
-}
-
-.service-subheading {
-  margin: 18px 0 8px;
-  color: var(--accent-strong);
-  font-size: 14px;
-  font-weight: 760;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .awards-list {
   margin: 0;
   padding: 0;
@@ -615,6 +608,37 @@ p {
   border-left: 4px solid var(--accent);
 }
 
+.publication-summary p {
+  margin: 0;
+}
+
+.publication-breakdown {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 10px 0 0;
+  font-size: 15px;
+}
+
+.publication-breakdown dt {
+  font-weight: 700;
+}
+
+.publication-breakdown dd {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .publication-breakdown {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .publication-breakdown dd + dt {
+    margin-top: 6px;
+  }
+}
+
 .publication-summary strong,
 .publication-summary span {
   display: block;
@@ -708,47 +732,27 @@ p {
   margin-bottom: 0;
 }
 
-.student-heading {
-  margin: 28px 0 14px;
-  font-size: 20px;
-}
-
-.student-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.student-group {
-  padding: 16px 18px;
-  border: 1px solid var(--light);
-  border-radius: 8px;
-}
-
-.student-group h4 {
-  margin: 0 0 12px;
-  color: var(--accent-strong);
-  font-size: 16px;
-}
-
-.student-group ul {
+.advisee-honors {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  padding-inline-start: 1.2em;
 }
 
-.student-group li {
-  font-size: 14px;
-  line-height: 1.5;
+.advisee-honors li {
+  padding-inline-start: 0.2em;
 }
 
-.student-group li + li {
-  margin-top: 10px;
+.advisee-honors li::marker {
+  color: var(--accent);
 }
 
-.student-group li span {
-  display: block;
-  color: var(--muted);
+.advisee-honors li + li,
+.advisee-honors ul {
+  margin-top: 0.45em;
+}
+
+.advisee-honors ul {
+  padding-inline-start: 1.3em;
+  list-style-type: circle;
 }
 
 .publication-thumb {
@@ -955,7 +959,6 @@ p {
   }
 
   .research-grid,
-  .student-grid,
   .project-grid {
     grid-template-columns: 1fr;
   }
