@@ -544,6 +544,11 @@ p {
   object-fit: cover;
 }
 
+.project-media-full-frame video {
+  object-fit: contain;
+  background: #101315;
+}
+
 .project-placeholder {
   display: grid;
   height: 100%;
@@ -599,7 +604,11 @@ p {
 .project-body .project-honor {
   padding-top: 8px;
   border-top: 1px solid var(--light);
-  font-size: 13px;
+  font-size: 14px;
+}
+
+.project-honor strong {
+  font-weight: 700;
 }
 
 .publication-summary {

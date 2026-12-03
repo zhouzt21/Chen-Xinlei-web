@@ -294,6 +294,7 @@ const projectGroups = [
         text: "Asked to find a podium, the drone <strong>uses visual cues to decide which rooms to search and which areas to skip</strong>. The video shows a closed door and the plan changing as the drone explores.",
         mediaType: "video",
         media: asset("video/室内无人机导航.mp4"),
+        showFullFrame: true,
         preloadAhead: true,
         poster: localAsset("images/project-video-cover-10.webp")
       },
@@ -529,7 +530,7 @@ const publications = [
     venue: "ACM MM 2025",
     type: "Conference",
     year: "2025",
-    note: "Paper Digest · ranked 11th (March 2026)",
+    note: "No. 11 in Paper Digest’s Most Influential MM Papers (March 2026 edition)",
     image: asset("images/Embodied-R.png"),
     link: "https://doi.org/10.1145/3746027.3755703",
     authors: "Baining Zhao*, Ziyou Wang*, Jianjie Fang*, Chen Gao, Fanhang Man, Jinqiang Cui, Xin Wang, Xinlei Chen†, Yong Li, Wenwu Zhu"
@@ -597,6 +598,7 @@ const publications = [
   {
     title: "Distill Drops into Data: Event-based Rain-Background Decomposition Network",
     venue: "ACM MobiCom 2024 Workshop",
+    isWorkshop: true,
     hostVenueKey: "MobiCom",
     type: "Conference",
     year: "2024",
@@ -686,6 +688,7 @@ const publications = [
   {
     title: "Califormer: Leveraging Unlabeled Measurements to Calibrate Sensors with Self-supervised Learning",
     venue: "ACM UbiComp CPD 2023 Workshop",
+    isWorkshop: true,
     hostVenueKey: "UbiComp",
     type: "Conference",
     year: "2023",
@@ -697,6 +700,7 @@ const publications = [
   {
     title: "DeliverSense: Efficient Delivery Drone Scheduling for Crowdsensing with Deep Reinforcement Learning",
     venue: "ACM UbiComp CPD 2022 Workshop",
+    isWorkshop: true,
     hostVenueKey: "UbiComp",
     type: "Conference",
     year: "2022",
@@ -708,6 +712,7 @@ const publications = [
   {
     title: "PGA: Physics Guided and Adaptive Approach for Mobile Fine-Grained Air Pollution Estimation",
     venue: "ACM UbiComp CPD 2018 Workshop",
+    isWorkshop: true,
     hostVenueKey: "UbiComp",
     type: "Conference",
     year: "2018",
@@ -1009,18 +1014,18 @@ const awards = [
     highlight: true
   },
   {
-    title: "Best Paper Runner-Up, ACM KDD 2026 (Top 1.10%)",
+    title: "Best Paper Runner-Up, ACM KDD 2026 (Top 1.10% of accepted papers)",
     venueKey: "KDD",
     hostVenue: true,
     years: "2026",
-    organization: "FireSentry · Datasets and Benchmarks Track · top 2 of 182 accepted papers.",
+    organization: "FireSentry · 2 of 182 accepted papers in the Datasets and Benchmarks Track.",
     highlight: true
   },
   {
-    title: "Featured Article and June 2026 Cover, IEEE TKDE (Top 1.96%)",
+    title: "Featured Article and June 2026 Cover, IEEE TKDE (Top 1.96% of accepted papers)",
     venueKey: "IEEE TKDE",
     years: "2026",
-    organization: "STeP-Diff was the only article featured from a group of 51 accepted papers.",
+    organization: "STeP-Diff · 1 featured article among 51 accepted papers in the selection pool.",
     highlight: true
   },
   {
@@ -1032,8 +1037,7 @@ const awards = [
   {
     title: "Best Paper Finalist",
     venueKey: "IROS",
-    hideCCF: true,
-    hostVenue: true,
+    isWorkshop: true,
     years: "2026",
     organization: "IROS SeMaNa Workshop · doctoral advisee Qiuyi Gu and coauthors."
   },
@@ -1044,12 +1048,12 @@ const awards = [
     highlight: true
   },
   {
-    title: "Embodied-R ranked 11th on Paper Digest’s ACM MM 2025 list (Top 0.88%)",
+    title: "No. 11, Paper Digest’s Most Influential MM Papers (ACM MM 2025)",
     years: "2026",
-    organization: 'March 2026 edition. The percentage uses the <a href="https://mail.acmmm.hosting2.acm.org/" target="_blank" rel="noreferrer">1,250 papers</a> accepted to the ACM MM 2025 research track as its reference.',
+    organization: 'Embodied-R · March 2026 edition. Top 0.88% using the <a href="https://mail.acmmm.hosting2.acm.org/" target="_blank" rel="noreferrer">1,250</a> accepted research-track papers as the reference.',
     source: "https://resources.paperdigest.org/2026/03/most-influential-mm-papers-2026-03-version/",
     venueKey: "MM",
-    hostVenue: true
+    venueLabel: "Paper venue"
   },
   {
     title: "Silver Medal",
@@ -1059,14 +1063,14 @@ const awards = [
   {
     title: "Best Paper Award",
     venueKey: "ICLR",
-    hostVenue: true,
+    isWorkshop: true,
     years: "2025",
     organization: "ICLR 2025 Workshop on Embodied Intelligence with LLM in Open City Environment"
   },
   {
     title: "Best Paper Runner-up",
     venueKey: "UbiComp",
-    hostVenue: true,
+    isWorkshop: true,
     years: "2025",
     organization: "ACM UbiComp/ISWC PICASSO Workshop"
   },
@@ -1092,14 +1096,14 @@ const awards = [
   {
     title: "Best Paper Award",
     venueKey: "UbiComp",
-    hostVenue: true,
+    isWorkshop: true,
     years: "2023",
     organization: "ACM UbiComp CPD Workshop"
   },
   {
     title: "Best Paper Award",
     venueKey: "UbiComp",
-    hostVenue: true,
+    isWorkshop: true,
     years: "2022",
     organization: "ACM UbiComp CPD Workshop"
   },
@@ -1242,15 +1246,17 @@ function publicationVenueKey(item) {
   return item.venue.match(/^(?:(?:ACM|IEEE) )?([A-Za-z]+) \d{4}(?: Oral| Highlight)?$/)?.[1];
 }
 
-function venueMarkup(key, { hostVenue = false, year, hideCCF = false } = {}) {
+function venueMarkup(key, { hostVenue, venueLabel, isWorkshop, year } = {}) {
   const venue = venueMetadata[key];
-  if (!venue) return "";
+  if (!venue || isWorkshop) return "";
   const tags = [];
   const add = (label, source, edition) => tags.push(
     `<a href="${source}" title="${key} · ${edition}" target="_blank" rel="noreferrer">${label}</a>`
   );
   if (venue.area) add(`CSRankings · ${venue.area}`, venueSources.areas, "CSRankings areas, December 2026");
-  if (venue.icore) add(`ICORE ${venue.icore} (2026)`, venueSources.icore + (venue.catalogueName || key), "ICORE 2026");
+  if (venue.icore === "A*" || venue.icore === "A") {
+    add(`CORE Ranking ${venue.icore} (2026)`, venueSources.icore + (venue.catalogueName || key), "ICORE 2026");
+  }
   const jcrSource = venue.jcrSource || venueSources.ieeeJcr;
   const jifYear = venue.jifYear || 2025;
   if (venue.quartile) {
@@ -1260,8 +1266,10 @@ function venueMarkup(key, { hostVenue = false, year, hideCCF = false } = {}) {
   if (venue.jif) add(`IF ${venue.jif} (${jifYear})`, jcrSource, `${jifYear} Journal Citation Reports`);
   // The 7th edition lists the pre-merger ACM Conference on Embedded Networked Sensor Systems.
   const ccf = key === "SenSys" && Number(year) < 2026 ? "B" : venue.ccf;
-  if (ccf && !hideCCF) add(`CCF ${ccf}`, venueSources.ccf, "CCF catalogue, 7th edition (2026)");
-  return `<div class="venue-tags">${hostVenue ? "<span>Host venue</span>" : ""}${tags.join("")}</div>`;
+  if (ccf === "A") add("CCF A", venueSources.ccf, "CCF catalogue, 7th edition (2026)");
+  if (!tags.length) return "";
+  const label = venueLabel || (hostVenue ? "Host venue" : "");
+  return `<div class="venue-tags">${label ? `<span>${label}</span>` : ""}${tags.join("")}</div>`;
 }
 
 const renderHtml = (container, html) => {
@@ -1353,7 +1361,7 @@ function renderProjects() {
               ${group.items
                 .map((item) => `
                     <article class="project-card">
-                      <div class="project-media">${projectMediaMarkup(item)}</div>
+                      <div class="project-media${item.showFullFrame ? " project-media-full-frame" : ""}">${projectMediaMarkup(item)}</div>
                       <div class="project-body">
                         ${item.venue ? `<div class="project-meta-row">
                           <span class="project-venue">${item.venue}</span>
@@ -1365,7 +1373,7 @@ function renderProjects() {
                         </div>` : ""}
                         <h3>${item.title}</h3>
                         ${item.text ? `<p>${item.text}</p>` : ""}
-                        ${item.honor ? `<p class="project-honor"><a href="${srcWinners}" target="_blank" rel="noreferrer">Wenhua Ding · ${item.honor}</a></p>` : ""}
+                        ${item.honor ? `<p class="project-honor"><strong><a href="${srcWinners}" target="_blank" rel="noreferrer">Wenhua Ding · ${item.honor}</a></strong></p>` : ""}
                       </div>
                     </article>
                   `)
@@ -1393,7 +1401,7 @@ function publicationMarkup(item) {
           <span>${item.type}</span>
           ${note}
         </div>
-        ${venueMarkup(item.hostVenueKey || publicationVenueKey(item), { year: item.year, hostVenue: item.hostVenue || Boolean(item.hostVenueKey) })}
+        ${venueMarkup(item.hostVenueKey || publicationVenueKey(item), item)}
         <p class="publication-authors">${item.authors}</p>
         ${item.link ? `<a class="publication-link" href="${item.link}" target="_blank" rel="noreferrer">Paper</a>` : ""}
       </div>
@@ -1624,7 +1632,7 @@ function renderAwards() {
             <div class="award-details">
               <h3 class="award-title"><strong>${item.source ? `<a href="${item.source}" target="_blank" rel="noreferrer">${item.title}</a>` : item.title}</strong></h3>
               <p class="award-organization">${item.organization}</p>
-              ${venueMarkup(item.venueKey, { year: item.years, hostVenue: item.hostVenue, hideCCF: item.hideCCF })}
+              ${venueMarkup(item.venueKey, { ...item, year: item.years })}
             </div>
           </li>
         `
